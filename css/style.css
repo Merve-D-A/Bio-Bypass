@@ -1460,7 +1460,15 @@ button {
   color: var(--text-muted);
 }
 
-.footer__top-link {
+.footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__top-link,
+.footer__presentation {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--accent-cyan);
@@ -1470,7 +1478,13 @@ button {
   transition: border-color var(--transition), background-color var(--transition);
 }
 
-.footer__top-link:hover {
+.footer__presentation {
+  border-color: var(--accent-cyan-border);
+  background: var(--accent-cyan-soft);
+}
+
+.footer__top-link:hover,
+.footer__presentation:hover {
   border-color: var(--accent-cyan-border);
   background: var(--accent-cyan-soft);
 }
