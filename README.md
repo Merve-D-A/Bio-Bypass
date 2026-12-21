@@ -17,7 +17,7 @@ Sitede yer alan bölümler:
 - **Metodoloji ve Kaynakça (Bölüm 04):** Kullanılan standartlar, raporlar, akademik makaleler
   ve kurumsal kaynaklar.
 
-Sayfanın sonundaki alt bilgide yer alan **Proje Sunumu** bağlantısı, `Bio-Bypass Proje Sunumu.pdf`
+Sayfanın sonundaki alt bilgide yer alan **Proje Sunumu** bağlantısı, `Proje Sunumu.pdf`
 dosyasını yeni sekmede açar.
 
 **Canlı adres (Türkçe):** https://merve-d-a.github.io/Bio-Bypass/
@@ -77,7 +77,7 @@ Bio-Bypass/
 ├── js/
 │   └── main.js     # Sekmeler, filtre, mobil menü, dil geçişi, kavram kutucukları
 ├── favicon.svg
-├── Bio-Bypass Proje Sunumu.pdf   # Proje sunumu (footer'daki bağlantı)
+├── Proje Sunumu.pdf   # Proje sunumu (footer'daki bağlantı)
 └── README.md
 ```
 
