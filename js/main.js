@@ -4,11 +4,32 @@
 /* ========================================================================= */
 document.addEventListener("DOMContentLoaded", function () {
   initMobileNavigation();
+  initLanguageSwitch();
   initModalityTabs();
   initMatrixFilter();
   initActiveNavTracking();
   initTermTooltips();
 });
+
+/* ========================================================================= */
+/* BÖLÜM: Dil Tercihi (Language Preference)                                  */
+/* Seçilen dil localStorage'da saklanır; dil bağlantıları iki sayfa arasında  */
+/* geçiş yapar.                                                              */
+/* ========================================================================= */
+function initLanguageSwitch() {
+  const links = Array.from(document.querySelectorAll("[data-lang-link]"));
+
+  links.forEach(function (link) {
+    link.addEventListener("click", function () {
+      try {
+        const lang = link.getAttribute("data-lang");
+        if (lang) {
+          localStorage.setItem("bio-bypass-lang", lang);
+        }
+      } catch (e) {}
+    });
+  });
+}
 
 /* ========================================================================= */
 /* BÖLÜM: Mobil Üst Menü (Hamburger) Kontrolü                                */
@@ -233,7 +254,7 @@ function initActiveNavTracking() {
 /* ve HTML'de <button class="term" data-term="anahtar"> kullanın.            */
 /* ========================================================================= */
 function initTermTooltips() {
-  const GLOSSARY = {
+  const GLOSSARY_TR = {
     pad: {
       title: "PAD (Sunum Saldırısı Tespiti)",
       body: "Kameraya veya mikrofona fiziksel bir sahte nesne (baskı fotoğraf, ekran tekrarı, silikon maske) sunularak yapılan kandırma girişimlerini yakalayan güvenlik kontrolüdür. ISO/IEC 30107-3 standardı bu testlerin kurallarını tanımlar."
@@ -303,6 +324,80 @@ function initTermTooltips() {
       body: "Biyometrik doğrulamayı cihazın güvenli donanımında (Secure Enclave / TEE) tutan ve sunucuya ham yüz/ses verisi yerine alan adına bağlı kriptografik imza gönderen modern kimlik doğrulama standardıdır."
     }
   };
+
+  const GLOSSARY_EN = {
+    pad: {
+      title: "PAD (Presentation Attack Detection)",
+      body: "A security control that catches spoofing attempts where a physical fake object (printed photo, screen replay, silicone mask) is presented to the camera or microphone. The ISO/IEC 30107-3 standard defines the rules for these tests."
+    },
+    apcer: {
+      title: "APCER & BPCER",
+      body: "The two core error metrics of biometric security testing: APCER shows the rate at which a fake attack is falsely accepted as 'real', while BPCER shows the rate at which a genuine user is falsely rejected."
+    },
+    deepfake: {
+      title: "Deepfake (Synthetic Video)",
+      body: "AI realistically superimposes a person's face onto another video, or generates a fake video that can talk and emote from a single photo."
+    },
+    "sanal-kamera": {
+      title: "Virtual Camera Injection (IAD)",
+      body: "Feeding a software-generated fake video stream directly into the application instead of the real camera sensor. Detecting this attack is called Injection Attack Detection (IAD); CEN/TS 18099 standardises this field."
+    },
+    asv: {
+      title: "ASV (Automatic Speaker Verification)",
+      body: "A system that analyses the tone, timbre and frequency features of a voice to verify whether the speaker matches the enrolled user."
+    },
+    "cm-sasv": {
+      title: "CM & SASV",
+      body: "CM (Countermeasure) separates whether incoming audio comes from a real human or is AI-generated. SASV combines identity matching and spoof detection in a single verification layer."
+    },
+    "tts-vc": {
+      title: "TTS / VC (Voice Cloning)",
+      body: "TTS (Text-to-Speech) reads a written sentence in the target person's voice. VC (Voice Conversion) transforms the attacker's own voice into the target person's voice."
+    },
+    asvspoof: {
+      title: "ASVspoof 5",
+      body: "An international benchmark that tests synthetic voice detectors under real-world noise and compression using about 2,000 speakers and 32 different voice synthesis algorithms."
+    },
+    rppg: {
+      title: "rPPG (Remote Pulse Measurement)",
+      body: "With every heartbeat, blood flow beneath the skin changes very slightly. Cameras measure this micro colour change, invisible to the human eye, to check whether the face in front of them is live."
+    },
+    reenactment: {
+      title: "Face Reenactment",
+      body: "An AI technique that transfers a person's live facial expressions, blinks and head movements onto another person's photo or face in real time."
+    },
+    reppg: {
+      title: "rePPG (Synthetic Pulse Injection)",
+      body: "This 2026 study showed that pulse-only liveness checks can be fooled by writing an artificial pulse signal onto the skin area of a video afterwards without distorting its appearance."
+    },
+    davranissal: {
+      title: "Keystroke & Cursor Dynamics",
+      body: "The full set of personal usage habits formed during a session, such as key dwell time, inter-key latency, mouse speed, acceleration and curvature."
+    },
+    cgan: {
+      title: "cGAN / LSTM-cGAN",
+      body: "Conditional generative AI networks that learn from real users' typing data and can produce new, fake keystroke timing sequences resembling human rhythm."
+    },
+    dmtg: {
+      title: "Diffusion Network (DMTG)",
+      body: "A modern AI model that turns random noise into realistic data step by step. DMTG uses this to synthesise mouse movements that speed up, slow down and curve like a human's."
+    },
+    attestation: {
+      title: "Device Attestation",
+      body: "Systems such as Apple App Attest or Google Play Integrity cryptographically verify at the hardware level that the app is unmodified and running on a genuine, secure device."
+    },
+    rasp: {
+      title: "RASP (Runtime Application Self-Protection)",
+      body: "A security layer that detects and blocks debuggers or hooking tools (e.g. Frida) that intercept camera/API streams or memory while the app is running."
+    },
+    fido2: {
+      title: "FIDO2 / Passkey",
+      body: "A modern authentication standard that keeps biometric verification inside the device's secure hardware (Secure Enclave / TEE) and sends a domain-bound cryptographic signature to the server instead of raw face/voice data."
+    }
+  };
+
+  const isEnglish = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+  const GLOSSARY = isEnglish ? GLOSSARY_EN : GLOSSARY_TR;
 
   const popover = document.getElementById("term-popover");
   const titleEl = document.getElementById("term-popover-title");

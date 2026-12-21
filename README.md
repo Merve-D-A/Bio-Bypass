@@ -20,7 +20,12 @@ Sitede yer alan bölümler:
 Sayfanın sonundaki alt bilgide yer alan **Proje Sunumu** bağlantısı, `Bio-Bypass Proje Sunumu.pdf`
 dosyasını yeni sekmede açar.
 
-**Canlı adres:** https://merve-d-a.github.io/Bio-Bypass/
+**Canlı adres (Türkçe):** https://merve-d-a.github.io/Bio-Bypass/
+
+**Canlı adres (English):** https://merve-d-a.github.io/Bio-Bypass/en.html
+
+Üst menüdeki **EN / TR** düğmesiyle Türkçe (`index.html`) ve İngilizce (`en.html`) sürümler
+arasında geçiş yapılabilir. Seçilen dil tarayıcıda (`localStorage`) hatırlanır.
 
 ## Teknoloji Yığını
 
@@ -65,11 +70,12 @@ Proje dosya yapısı:
 
 ```text
 Bio-Bypass/
-├── index.html      # Tüm sayfa içeriği
+├── index.html      # Türkçe sayfa içeriği
+├── en.html         # İngilizce sayfa içeriği
 ├── css/
 │   └── style.css   # Tema, bileşenler ve responsive kurallar
 ├── js/
-│   └── main.js     # Sekmeler, filtre, mobil menü, kavram kutucukları
+│   └── main.js     # Sekmeler, filtre, mobil menü, dil geçişi, kavram kutucukları
 ├── favicon.svg
 ├── Bio-Bypass Proje Sunumu.pdf   # Proje sunumu (footer'daki bağlantı)
 └── README.md
@@ -81,7 +87,7 @@ Projede `.env` dosyası veya ortam değişkeni kullanılmamaktadır.
 
 ## Veritabanı Kurulumu
 
-Projede veritabanı, şema veya migration bulunmamaktadır. Tüm içerik `index.html` ve
+Projede veritabanı, şema veya migration bulunmamaktadır. Tüm içerik `index.html`, `en.html` ve
 `js/main.js` içinde statik olarak tanımlıdır.
 
 ## Çalıştırma
@@ -127,6 +133,8 @@ Kısa süre içinde site https://merve-d-a.github.io/Bio-Bypass/ adresinde yayı
 
 Otomatik test bulunmamaktadır. Yayın öncesi manuel kontrol önerilir:
 
+- [ ] Üst menüdeki EN / TR düğmesi iki dil arasında geçiş yapıyor ve tercih hatırlanıyor mu?
+- [ ] İngilizce sayfada (`en.html`) kavram kutucukları İngilizce açıklama gösteriyor mu?
 - [ ] Mobil menü açılıp kapanıyor mu?
 - [ ] Modalite sekmeleri klavye ok tuşlarıyla gezilebiliyor mu?
 - [ ] Matris filtre düğmeleri (Tümü / Saldırı / Savunma) doğru satırları gösteriyor mu?

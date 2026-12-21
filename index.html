@@ -13,6 +13,18 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Biyometrik Doğrulama Sistemlerinin Yapay Zeka ile Sentetik Olarak Aşılması">
   <meta name="twitter:description" content="Yüz, ses, hareket ve davranış tabanlı biyometrik doğrulama sistemlerine yönelik yapay zeka destekli sentetik saldırıları, savunma yöntemlerini ve riskleri inceleyen araştırma sitesi.">
+  <link rel="alternate" hreflang="tr" href="https://merve-d-a.github.io/Bio-Bypass/">
+  <link rel="alternate" hreflang="en" href="https://merve-d-a.github.io/Bio-Bypass/en.html">
+  <link rel="alternate" hreflang="x-default" href="https://merve-d-a.github.io/Bio-Bypass/">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("bio-bypass-lang") === "en") {
+          location.replace("en.html" + location.search + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- BÖLÜM: Tarayıcı Sekme İkonu (Favicon) -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -54,26 +66,33 @@
         </span>
       </a>
 
-      <!-- Mobil Menü Tetikleyici -->
-      <button
-        class="navbar__toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-        aria-label="Menüyü aç veya kapat"
-      >
-        <span class="navbar__toggle-line"></span>
-        <span class="navbar__toggle-line"></span>
-        <span class="navbar__toggle-line"></span>
-      </button>
+      <div class="navbar__right">
+        <!-- Hızlı Geçiş Bağlantıları -->
+        <nav class="navbar__nav" id="primary-nav" aria-label="Ana navigasyon">
+          <a href="#modaliteler" class="navbar__link">Modaliteler</a>
+          <a href="#matris" class="navbar__link">Matris</a>
+          <a href="#tehlikeler" class="navbar__link">Tehlikeler</a>
+          <a href="#kaynakca" class="navbar__link">Kaynakça</a>
+        </nav>
 
-      <!-- Hızlı Geçiş Bağlantıları -->
-      <nav class="navbar__nav" id="primary-nav" aria-label="Ana navigasyon">
-        <a href="#modaliteler" class="navbar__link">Modaliteler</a>
-        <a href="#matris" class="navbar__link">Matris</a>
-        <a href="#tehlikeler" class="navbar__link">Tehlikeler</a>
-        <a href="#kaynakca" class="navbar__link">Kaynakça</a>
-      </nav>
+        <div class="navbar__actions">
+          <!-- Dil Seçici -->
+          <a href="en.html" class="navbar__lang" data-lang-link data-lang="en" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+
+          <!-- Mobil Menü Tetikleyici -->
+          <button
+            class="navbar__toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Menüyü aç veya kapat"
+          >
+            <span class="navbar__toggle-line"></span>
+            <span class="navbar__toggle-line"></span>
+            <span class="navbar__toggle-line"></span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
