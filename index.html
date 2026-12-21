@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biyometrik Doğrulama Sistemlerinin Yapay Zeka ile Sentetik Olarak Aşılması</title>
+  <meta name="description" content="[BURAYA SİTE META AÇIKLAMASI GELECEK]">
+
+  <!-- BÖLÜM: Tarayıcı Sekme İkonu (Favicon) -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- BÖLÜM: Google Fonts (JetBrains Mono & Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- BÖLÜM: Ana Stil Dosyası -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- BÖLÜM: Erişilebilirlik İçin Ana İçeriğe Atlama Bağlantısı -->
+  <a class="skip-link" href="#modaliteler">Ana içeriğe geç</a>
+
+  <!-- BÖLÜM: Arka Plan Teknik Izgara (Saf CSS) -->
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- BÖLÜM: Sabit Üst Menü (Navbar)                                        -->
+  <!-- Düzenlemek için logo metnini ve bağlantı etiketlerini güncelleyin.    -->
+  <!-- ===================================================================== -->
+  <header class="navbar" id="top">
+    <div class="container navbar__inner">
+      <a href="#top" class="navbar__brand" aria-label="Ana sayfaya dön">
+        <span class="navbar__brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="4" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.35"/>
+            <path d="M8 14C8 10.686 10.686 8 14 8C17.314 8 20 10.686 20 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M11 14C11 12.343 12.343 11 14 11C15.657 11 17 12.343 17 14V18.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="1.4" fill="#F43F5E"/>
+            <path d="M14 17V20" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="navbar__brand-text">
+          <strong>BIO//BYPASS</strong>
+        </span>
+      </a>
+
+      <!-- Mobil Menü Tetikleyici -->
+      <button
+        class="navbar__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Menüyü aç veya kapat"
+      >
+        <span class="navbar__toggle-line"></span>
+        <span class="navbar__toggle-line"></span>
+        <span class="navbar__toggle-line"></span>
+      </button>
+
+      <!-- Hızlı Geçiş Bağlantıları -->
+      <nav class="navbar__nav" id="primary-nav" aria-label="Ana navigasyon">
+        <a href="#modaliteler" class="navbar__link">Modaliteler</a>
+        <a href="#matris" class="navbar__link">Matris</a>
+        <a href="#tehlikeler" class="navbar__link">Tehlikeler</a>
+        <a href="#kaynakca" class="navbar__link">Kaynakça</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =================================================================== -->
+    <!-- BÖLÜM: Hero (Giriş) Bölümü                                          -->
+    <!-- Ana başlık, alt açıklama ve saf CSS/SVG biyometrik tarama görseli.  -->
+    <!-- =================================================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <h1 class="hero__title" id="hero-title">
+            Biyometrik Doğrulama Sistemlerinin
+            <span class="text-coral">Yapay Zeka</span> ile
+            Sentetik Olarak Aşılması
+          </h1>
+
+          <p class="hero__description">
+            Bu çalışma; yüz, ses, hareket ve davranış tabanlı biyometrik sistemlerin
+            yapay zeka destekli sentetik saldırılarla (PAD/IAD) nasıl aşıldığını ve
+            güncel savunma yöntemlerini inceler.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#modaliteler" class="btn btn--primary">
+              Modaliteleri İncele
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#matris" class="btn btn--ghost">
+              Saldırı–Savunma Matrisi
+            </a>
+          </div>
+
+          <!-- Yapısal Özet Şeridi (İskelet Etiketleri) -->
+          <dl class="hero__meta">
+            <div class="hero__meta-item">
+              <dt>MODALİTE</dt>
+              <dd>04 Katman</dd>
+            </div>
+            <div class="hero__meta-item">
+              <dt>SALDIRI VEKTÖRÜ</dt>
+              <dd>PAD &amp; IAD</dd>
+            </div>
+            <div class="hero__meta-item">
+              <dt>REFERANS STANDART</dt>
+              <dd>ISO/IEC 30107-3</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Saf CSS/SVG Animasyonlu Biyometrik Tarama Görseli -->
+        <div class="hero__visual" aria-hidden="true">
+          <div class="scanner-frame">
+            <div class="scanner-frame__header">
+              <span>BIOMETRIC_SCAN // LIVE</span>
+              <span class="scanner-frame__state">ANOMALİ İZLEME</span>
+            </div>
+
+            <div class="scanner-stage">
+              <span class="reticle-corner reticle-corner--tl"></span>
+              <span class="reticle-corner reticle-corner--tr"></span>
+              <span class="reticle-corner reticle-corner--bl"></span>
+              <span class="reticle-corner reticle-corner--br"></span>
+
+              <svg class="scanner-svg" viewBox="0 0 320 320" fill="none">
+                <defs>
+                  <radialGradient id="scanCoreGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+                    <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.04"/>
+                    <stop offset="100%" stop-color="#0A0E17" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Arka Plan Daire Işığı -->
+                <circle cx="160" cy="160" r="126" fill="url(#scanCoreGlow)"/>
+
+                <!-- Dış Derece Halkası (Yavaş Dönen) -->
+                <g class="scanner-ring scanner-ring--outer">
+                  <circle cx="160" cy="160" r="122" stroke="#1E293B" stroke-width="1.5"/>
+                  <circle cx="160" cy="160" r="122" stroke="#38BDF8" stroke-width="2" stroke-dasharray="18 26 6 22" stroke-opacity="0.7"/>
+                </g>
+
+                <!-- Orta Kesikli İris / Biyometrik Halka (Ters Yönlü Dönen) -->
+                <g class="scanner-ring scanner-ring--mid">
+                  <circle cx="160" cy="160" r="92" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 10" stroke-opacity="0.55"/>
+                  <circle cx="160" cy="160" r="76" stroke="#F43F5E" stroke-width="1.5" stroke-dasharray="34 62 12 44" stroke-opacity="0.75"/>
+                </g>
+
+                <!-- Sabit Eksen Çizgileri -->
+                <line x1="28" y1="160" x2="72" y2="160" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+                <line x1="248" y1="160" x2="292" y2="160" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+                <line x1="160" y1="28" x2="160" y2="72" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+                <line x1="160" y1="248" x2="160" y2="292" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+
+                <!-- İç Biyometrik Düğüm Kafesi (Yüz / İris Şablonu Temsili) -->
+                <g class="scanner-mesh" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1">
+                  <polygon points="160,104 202,130 202,190 160,216 118,190 118,130" fill="#111827" fill-opacity="0.55"/>
+                  <line x1="160" y1="104" x2="160" y2="216"/>
+                  <line x1="118" y1="130" x2="202" y2="190"/>
+                  <line x1="202" y1="130" x2="118" y2="190"/>
+                </g>
+
+                <!-- Merkez İris Çekirdeği -->
+                <circle cx="160" cy="160" r="24" stroke="#38BDF8" stroke-width="1.5" fill="#0A0E17" fill-opacity="0.8"/>
+                <circle class="scanner-pulse" cx="160" cy="160" r="10" stroke="#F43F5E" stroke-width="1.5" fill="#F43F5E" fill-opacity="0.22"/>
+                <circle cx="160" cy="160" r="3" fill="#F1F5F9"/>
+
+                <!-- Öznitelik Noktaları (Keypoints) -->
+                <circle cx="160" cy="104" r="3" fill="#38BDF8"/>
+                <circle cx="202" cy="130" r="3" fill="#38BDF8"/>
+                <circle cx="202" cy="190" r="3.2" fill="#F59E0B"/>
+                <circle cx="160" cy="216" r="3" fill="#38BDF8"/>
+                <circle cx="118" cy="190" r="3.2" fill="#F43F5E"/>
+                <circle cx="118" cy="130" r="3" fill="#38BDF8"/>
+              </svg>
+
+              <!-- Dikey Hareket Eden Tarama Lazeri -->
+              <div class="scanner-laser"></div>
+            </div>
+
+            <div class="scanner-frame__footer">
+              <span class="badge-dot badge-dot--cyan">NORMAL</span>
+              <span class="badge-dot badge-dot--amber">SINIR</span>
+              <span class="badge-dot badge-dot--coral">SENTETİK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BÖLÜM: 4 Biyometrik Modalite Analizi (İnteraktif Sekmeli Yapı)      -->
+    <!-- Her panelde 3 standart alan vardır:                                 -->
+    <!--   (a) Nasıl Çalışır?                                                -->
+    <!--   (b) AI Nasıl Aşar?                                                -->
+    <!--   (c) 3 Düğümlü Inline SVG Akış Şeması                              -->
+    <!-- =================================================================== -->
+    <section class="section" id="modaliteler" aria-labelledby="modalities-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-header__tag">BÖLÜM 01 // MODALİTE ANALİZİ</span>
+          <h2 class="section-header__title" id="modalities-title">4 Biyometrik Modalite Analizi</h2>
+          <p class="section-header__desc">
+            Yüz, ses, hareket ve davranış tabanlı doğrulama yöntemlerinin işleyişini ve
+            yapay zeka ile nasıl aşıldığını inceleyin.
+          </p>
+        </div>
+
+        <!-- Sekme Butonları (Klavye ok tuşları JS ile desteklenir) -->
+        <div class="tabs-nav" role="tablist" aria-label="Biyometrik modaliteler">
+          <button
+            class="tab-btn is-active"
+            type="button"
+            role="tab"
+            id="tab-visual"
+            aria-selected="true"
+            aria-controls="panel-visual"
+            data-tab="visual"
+          >
+            <span class="tab-btn__index">01.</span>
+            <span class="tab-btn__label">Görsel (Yüz/İris)</span>
+          </button>
+
+          <button
+            class="tab-btn"
+            type="button"
+            role="tab"
+            id="tab-audio"
+            aria-selected="false"
+            aria-controls="panel-audio"
+            data-tab="audio"
+            tabindex="-1"
+          >
+            <span class="tab-btn__index">02.</span>
+            <span class="tab-btn__label">İşitsel (Ses)</span>
+          </button>
+
+          <button
+            class="tab-btn"
+            type="button"
+            role="tab"
+            id="tab-kinematic"
+            aria-selected="false"
+            aria-controls="panel-kinematic"
+            data-tab="kinematic"
+            tabindex="-1"
+          >
+            <span class="tab-btn__index">03.</span>
+            <span class="tab-btn__label">Kinematik (Hareket/Canlılık)</span>
+          </button>
+
+          <button
+            class="tab-btn"
+            type="button"
+            role="tab"
+            id="tab-behavioral"
+            aria-selected="false"
+            aria-controls="panel-behavioral"
+            data-tab="behavioral"
+            tabindex="-1"
+          >
+            <span class="tab-btn__index">04.</span>
+            <span class="tab-btn__label">Davranışsal (Tuş/İmleç)</span>
+          </button>
+        </div>
+
+        <!-- Sekme Panelleri Kapsayıcısı -->
+        <div class="tabs-panels">
+
+          <!-- --------------------------------------------------------------- -->
+          <!-- SEKME PANELİ 01: Görsel (Yüz/İris)                              -->
+          <!-- --------------------------------------------------------------- -->
+          <article
+            class="modality-panel is-active"
+            role="tabpanel"
+            id="panel-visual"
+            aria-labelledby="tab-visual"
+            data-panel="visual"
+          >
+            <div class="modality-grid">
+              <!-- Alan (a): Nasıl Çalışır? -->
+              <div class="info-card info-card--defense">
+                <div class="info-card__header">
+                  <span class="pill pill--cyan">a) Nasıl Çalışır?</span>
+                  <span class="mono-label">NORMAL AKIŞ</span>
+                </div>
+                <div class="placeholder-box content-box">
+                  <p>
+                    Kamera, yüzünüzün yapısını veya göz bebeğinizin desenini kayıtlı
+                    örneğinizle karşılaştırır. Gerçek bir kişiyi fotoğraf ya da maskeden
+                    ayırmak için ışık, derinlik ve doku kontrolü yapan
+                    <button class="term" type="button" data-term="pad">PAD</button>
+                    katmanı devreye girer; başarı oranları
+                    <button class="term" type="button" data-term="apcer">APCER / BPCER</button>
+                    metrikleriyle ölçülür
+                    <a class="cite" href="#ref-1">[1]</a>
+                    <a class="cite" href="#ref-2">[2]</a>.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Alan (b): AI Nasıl Aşar? -->
+              <div class="info-card info-card--attack">
+                <div class="info-card__header">
+                  <span class="pill pill--coral">b) AI Nasıl Aşar?</span>
+                  <span class="mono-label">SENTETİK BYPASS</span>
+                </div>
+                <div class="placeholder-box content-box">
+                  <p>
+                    Yapay zeka tek bir fotoğraftan hareketli
+                    <button class="term" type="button" data-term="deepfake">deepfake</button>
+                    videolar üreterek kamera önündeki kontrolleri zorlar. Daha kritik olarak
+                    saldırganlar fiziksel kamerayı tamamen atlayıp sahte akışı
+                    <button class="term" type="button" data-term="sanal-kamera">sanal kamera enjeksiyonu</button>
+                    ile doğrudan uygulamaya verir; 2026 iProov verilerine göre bu saldırılar
+                    yıllık <strong>%741</strong> (iOS'ta <strong>%1.151</strong>) arttı
+                    <a class="cite" href="#ref-3">[3]</a>
+                    <a class="cite" href="#ref-4">[4]</a>
+                    <a class="cite" href="#ref-5">[5]</a>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alan (c): 3 Düğümlü Akış Şeması (Inline SVG) -->
+            <div class="diagram-card">
+              <div class="diagram-card__header">
+                <span class="pill pill--amber">c) Saldırı Akış Şeması</span>
+                <span class="mono-label">GÖRSEL (YÜZ / İRİS)</span>
+              </div>
+              <div class="diagram-wrap">
+                <svg class="flow-svg" viewBox="0 0 920 220" role="img" aria-label="Görsel modalite akış şeması: Sensör Girdisi, AI Sentetik Katmanı, Doğrulama Açığı">
+                  <defs>
+                    <marker id="arrow-cyan-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+                    </marker>
+                    <marker id="arrow-coral-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F43F5E"/>
+                    </marker>
+                  </defs>
+
+                  <!-- Bağlantı Okları ve Etiketleri -->
+                  <text x="299" y="96" text-anchor="middle" class="flow-edge-label flow-edge-label--cyan">görüntü</text>
+                  <line x1="272" y1="110" x2="326" y2="110" class="flow-line flow-line--cyan" marker-end="url(#arrow-cyan-1)"/>
+                  <text x="619" y="96" text-anchor="middle" class="flow-edge-label flow-edge-label--coral">sahte akış</text>
+                  <line x1="592" y1="110" x2="646" y2="110" class="flow-line flow-line--coral" marker-end="url(#arrow-coral-1)"/>
+
+                  <!-- Düğüm 1: Sensör Girdisi -->
+                  <g class="flow-node flow-node--cyan" transform="translate(16, 34)">
+                    <rect width="248" height="152" rx="10" class="flow-node__box"/>
+                    <text x="18" y="28" class="flow-node__index">01 // NORMAL GİRDİ</text>
+                    <path d="M200 24 C208 14, 222 14, 230 24 C222 34, 208 34, 200 24 Z" class="flow-node__icon"/>
+                    <circle cx="215" cy="24" r="4" class="flow-node__icon"/>
+                    <text x="18" y="62" class="flow-node__title">Sensör Girdisi</text>
+                    <text x="18" y="88" class="flow-node__desc">Kamera yüz veya iris görüntüsü</text>
+                    <text x="18" y="106" class="flow-node__desc">alır; ışık ve doku ölçülür.</text>
+                    <line x1="18" y1="122" x2="230" y2="122" class="flow-node__divider"/>
+                    <text x="18" y="139" class="flow-node__foot">Normal · PAD kontrolü [1][2]</text>
+                  </g>
+
+                  <!-- Düğüm 2: AI Sentetik Katmanı -->
+                  <g class="flow-node flow-node--amber" transform="translate(336, 34)">
+                    <rect width="248" height="152" rx="10" class="flow-node__box"/>
+                    <text x="18" y="28" class="flow-node__index">02 // AI MÜDAHALESİ</text>
+                    <rect x="204" y="14" width="24" height="20" rx="3" class="flow-node__icon"/>
+                    <path d="M210 24 H222 M216 18 V30" class="flow-node__icon"/>
+                    <text x="18" y="62" class="flow-node__title">AI Sentetik Katmanı</text>
+                    <text x="18" y="88" class="flow-node__desc">Deepfake video üretilir ya da</text>
+                    <text x="18" y="106" class="flow-node__desc">sanal kamera akışı enjekte olur.</text>
+                    <line x1="18" y1="122" x2="230" y2="122" class="flow-node__divider"/>
+                    <text x="18" y="139" class="flow-node__foot">Risk · Fiziksel sensör atlanır</text>
+                  </g>
+
+                  <!-- Düğüm 3: Doğrulama Açığı -->
+                  <g class="flow-node flow-node--coral" transform="translate(656, 34)">
+                    <rect width="248" height="152" rx="10" class="flow-node__box"/>
+                    <text x="18" y="28" class="flow-node__index">03 // KIRILMA</text>
+                    <path d="M216 13 L229 35 H203 Z" class="flow-node__icon"/>
+                    <line x1="216" y1="21" x2="216" y2="28" class="flow-node__icon"/>
+                    <text x="18" y="62" class="flow-node__title">Doğrulama Açığı</text>
+                    <text x="18" y="88" class="flow-node__desc">Sistem sahte görüntüyü gerçek</text>
+                    <text x="18" y="106" class="flow-node__desc">sanıp yetkisiz girişe izin verir.</text>
+                    <line x1="18" y1="122" x2="230" y2="122" class="flow-node__divider"/>
+                    <text x="18" y="139" class="flow-node__foot">Sonuç · IAD olmadan yakalanmaz</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- --------------------------------------------------------------- -->
+          <!-- SEKME PANELİ 02: İşitsel (Ses)                                  -->
+          <!-- --------------------------------------------------------------- -->
+          <article
+            class="modality-panel"
+            role="tabpanel"
+            id="panel-audio"
+            aria-labelledby="tab-audio"
+            data-panel="audio"
+            hidden
+          >
+            <div class="modality-grid">
+              <div class="info-card info-card--defense">
+                <div class="info-card__header">
+                  <span class="pill pill--cyan">a) Nasıl Çalışır?</span>
+                  <span class="mono-label">NORMAL AKIŞ</span>
+                </div>
+                <div class="placeholder-box content-box">
+                  <p>
+                    Sistem, sesinizin tonu ve frekans yapısından bir "ses parmak izi"
+                    çıkarıp kimliğinizi doğrular
+                    (<button class="term" type="button" data-term="asv">ASV</button>).
+                    Gelen sesin yapay olup olmadığını yakalamak için ise ek olarak
+                    <button class="term" type="button" data-term="cm-sasv">CM / SASV</button>
+                    adı verilen sahte ses tespit katmanları kullanılır
+                    <a class="cite" href="#ref-6">[6]</a>
+                    <a class="cite" href="#ref-7">[7]</a>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="info-card info-card--attack">
+                <div class="info-card__header">
+                  <span class="pill pill--coral">b) AI Nasıl Aşar?</span>
+                  <span class="mono-label">SENTETİK BYPASS</span>
+                </div>
+                <div class="placeholder-box content-box">
+                  <p>
+                    Kısa bir ses kaydından tını ve vurgu kopyalayan
+                    <button class="term" type="button" data-term="tts-vc">TTS / VC</button>
+                    modelleri doğrudan telefon hattına veya sanal mikrofona verilebilir.
+                    <button class="term" type="button" data-term="asvspoof">ASVspoof 5</button>
+                    testleri, gürültülü ve sıkıştırılmış gerçek dünya aramalarında bu
+                    sahte sesleri ayırmanın belirgin biçimde zorlaştığını gösterir
+                    <a class="cite" href="#ref-5">[5]</a>
+                    <a class="cite" href="#ref-6">[6]</a>
+                    <a class="cite" href="#ref-7">[7]</a>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="diagram-card">
+              <div class="diagram-card__header">
+                <span class="pill pill--amber">c) Saldırı Akış Şeması</span>
+                <span class="mono-label">İŞİTSEL (SES)</span>
+              </div>
+              <div class="diagram-wrap">
+                <svg class="flow-svg" viewBox="0 0 920 220" role="img" aria-label="İşitsel modalite akış şeması: Sensör Girdisi, AI Sentetik Katmanı, Doğrulama Açığı">
+                  <defs>
+                    <marker id="arrow-cyan-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+                    </marker>
+                    <marker id="arrow-coral-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F43F5E"/>
+                    </marker>
+                  </defs>
+
+                  <text x="299" y="96" text-anchor="middle" class="flow-edge-label flow-edge-label--cyan">ses sinyali</text>
+                  <line x1="272" y1="110" x2="326" y2="110" class="flow-line flow-line--cyan" marker-end="url(#arrow-cyan-2)"/>
+                  <text x="619" y="96" text-anchor="middle" class="flow-edge-label flow-edge-label--coral">klon ses</text>
+                  <line x1="592" y1="110" x2="646" y2="110" class="flow-line flow-line--coral" marker-end="url(#arrow-coral-2)"/>
+
+                  <g class="flow-node flow-node--cyan" transform="translate(16, 34)">
+                    <rect width="248" height="152" rx="10" class="flow-node__box"/>
+                    <text x="18" y="28" class="flow-node__index">01 // NORMAL GİRDİ</text>
+                    <path d="M202 24 H207 L210 15 L214 33 L218 18 L222 30 L225 24 H230" class="flow-node__icon"/>
+                    <text x="18" y="62" class="flow-node__title">Sensör Girdisi</text>
+                    <text x="18" y="88" class="flow-node__desc">Mikrofon veya telefon hattı</text>
+                    <text x="18" y="106" class="flow-node__desc">konuşmacının sesini kaydeder.</text>
+                    <line x1="18" y1="122" x2="230" y2="122" class="flow-node__divider"/>
+                    <text x="18" y="139" class="flow-node__foot">Normal · ASV eşleştirme [6]</text>
+                  </g>
+
+                  <g class="flow-node flow-node--amber" transform="translate(336, 34)">
+                    <rect width="248" height="152" rx="10" class="flow-node__box"/>
+                    <text x="18" y="28" class="flow-node__index">02 // AI MÜDAHALESİ</text>
+                    <rect x="204" y="14" width="24" height="20" rx="3" class="flow-node__icon"/>
+                    <path d="M210 24 H222 M216 18 V30" class="flow-node__icon"/>
+                    <text x="18" y="62" class="flow-node__title">AI Sentetik Katmanı</text>
+                    <text x="18" y="88" class="flow-node__desc">TTS/VC ile ses tonu kopyalanır</text>
+                    <text x="18" y="106" class="flow-node__desc">ve sanal mikrofondan gönderilir.</text>
+                    <line x1="18" y1="122" x2="230" y2="122" class="flow-node__divider"/>
+                    <text x="18" y="139" class="flow-node__foot">Risk · Kısa kayıt yeterli olur</text>
+                  </g>
+
+                  <g class="flow-node flow-node--coral" transform="translate(656, 34)">
+                    <rect width="248" height="152" rx="10" class="flow-node__box"/>
+                    <text x="18" y="28" class="flow-node__index">03 // KIRILMA</text>
+                    <path d="M216 13 L229 35 H203 Z" class="flow-node__icon"/>
+                    <line x1="216" y1="21" x2="216" y2="28" class="flow-node__icon"/>
+                    <text x="18" y="62" class="flow-node__title">Doğrulama Açığı</text>
+                    <text x="18" y="88" class="flow-node__desc">Gürültülü ve sıkıştırılmış hat</text>
+                    <text x="18" y="106" class="flow-node__desc">sahte sesi gerçeğinden ayıramaz.</text>
+                    <line x1="18" y1="122" x2="230" y2="122" class="flow-node__divider"/>
+                    <text x="18" y="139" class="flow-node__foot">Sonuç · Sahte konuşmacı kabulü</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- --------------------------------------------------------------- -->
+          <!-- SEKME PANELİ 03: Kinematik (Hareket/Canlılık)                   -->
+          <!-- --------------------------------------------------------------- -->
+          <article
+            class="modality-panel"
+            role="tabpanel"
+            id="panel-kinematic"
+            aria-labelledby="tab-kinematic"
+            data-panel="kinematic"
+            hidden
+          >
+            <div class="modality-grid">
+              <div class="info-card info-card--defense">
+                <div class="info-card__header">
+                  <span class="pill pill--cyan">a) Nasıl Çalışır?</span>
+                  <span class="mono-label">NORMAL AKIŞ</span>
+                </div>
+                <div class="placeholder-box content-box">
+                  <p>
+                    Karşısında canlı bir insan olduğundan emin olmak için sistem sizden baş
+                    çevirme veya göz kırpma gibi basit görevler ister. Pasif yöntemler ise
+                    kullanıcıya görev vermeden derinlik analizi ve ciltteki mikro renk
+                    değişiminden nabız arayan
+                    <button class="term" type="button" data-term="rppg">rPPG</button>
+                    tekniğini kullanır
+                    <a class="cite" href="#ref-8">[8]</a>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="info-card info-card--attack">
+                <div class="info-card__header">
+                  <span class="pill pill--coral">b) AI Nasıl Aşar?</span>
+                  <span class="mono-label">SENTETİK BYPASS</span>
+                </div>
+                <div class="placeholder-box content-box">
+                  <p>
+                    Aktif görevler, sabit bir fotoğrafı anlık hareketlendiren
+                    <button class="term" type="button" data-term="reenactment">yüz animasyonu</button>
+                    ile taklit edilebilir <a class="cite" href="#ref-3">[3]</a>. Pasif
+                    nabız kontrolü de aşılmaz değildir: 2026 tarihli
+                    <button class="term" type="button" data-term="reppg">rePPG</button>
+                    çalışması, videonun cildine sonradan yapay bir nabız sinyalinin
+                    yazılabildiğini ortaya koymuştur
+                    <a class="cite" href="#ref-8">[8]</a>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="diagram-card">
+              <div class="diagram-card__header">
+                <span class="pill pill--amber">c) Saldırı Akış Şeması</span>
+                <span class="mono-label">KİNEMATİK (HAREKET / CANLILIK)</span>
+              </div>
+              <div class="diagram-wrap">
+                <svg class="flow-svg" viewBox="0 0 920 220" role="img" aria-label="Kinematik modalite akış şeması: Sensör Girdisi, AI Sentetik Katmanı, Doğrulama Açığı">
+                  <defs>
+                    <marker id="arrow-cyan-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+                    </marker>
+                    <marker id="arrow-coral-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F43F5E"/>
+                    </marker>
+                  </defs>
+
+                  <text x="299" y="96" text-anchor="middle" class="flow-edge-label flow-edge-label--cyan">hareket</text>
+                  <line x1="272" y1="110" x2="326" y2="110" class="flow-line flow-line--cyan" marker-end="url(#arrow-cyan-3)"/>
+                  <text x="619" y="96" text-anchor="middle" class="flow-edge-label flow-edge-label--coral">yapay nabız</text>
+                  <line x1="592" y1="110" x2="646" y2="110" class="flow-line flow-line--coral" marker-end="url(#arrow-coral-3)"/>
+
+                  <g class="flow-node flow-node--cyan" transform="translate(16, 34)">
+                    <rect width="248" height="152" rx="10" class="flow-node__box"/>
+                    <text x="18" y="28" class="flow-node__index">01 // NORMAL GİRDİ</text>
+                    <circle cx="208" cy="29" r="4" class="flow-node__icon"/>
+                    <circle cx="226" cy="17" r="3" class="flow-node__icon"/>
+                    <path d="M211 27 L223 19" stroke-dasharray="2 2" class="flow-node__icon"/>
+                    <text x="18" y="62" class="flow-node__title">Sensör Girdisi</text>
+                    <text x="18" y="88" class="flow-node__desc">Baş çevirme, göz kırpma veya</text>
+                    <text x="18" y="106" class="flow-node__desc">ciltten nabız (rPPG) izlenir.</text>
+                    <line x1="18" y1="122" x2="230" y2="122" class="flow-node__divider"/>
+                    <text x="18" y="139" class="flow-node__foot">Normal · Canlılık testi [8]</text>
+                  </g>
+
+                  <g class="flow-node flow-node--amber" transform="translate(336, 34)">
+                    <rect width="248" height="152" rx="10" class="flow-node__box"/>
+                    <text x="18" y="28" class="flow-node__index">02 // AI MÜDAHALESİ</text>
+                    <rect x="204" y="14" width="24" height="20" rx="3" class="flow-node__icon"/>
+                    <path d="M210 24 H222 M216 18 V30" class="flow-node__icon"/>
+                    <text x="18" y="62" class="flow-node__title">AI Sentetik Katmanı</text>
+                    <text x="18" y="88" class="flow-node__desc">Fotoğraf canlandırılır; videoya</text>
+                    <text x="18" y="106" class="flow-node__desc">yapay nabız (rePPG) eklenir.</text>
+                    <line x1="18" y1="122" x2="230" y2="122" class="flow-node__divider"/>
+                    <text x="18" y="139" class="flow-node__foot">Risk · Aktif &amp; pasif taklit</text>
+                  </g>
+
+                  <g class="flow-node flow-node--coral" transform="translate(656, 34)">
+                    <rect width="248" height="152" rx="10" class="flow-node__box"/>
+                    <text x="18" y="28" class="flow-node__index">03 // KIRILMA</text>
+                    <path d="M216 13 L229 35 H203 Z" class="flow-node__icon"/>
+                    <line x1="216" y1="21" x2="216" y2="28" class="flow-node__icon"/>
+                    <text x="18" y="62" class="flow-node__title">Doğrulama Açığı</text>
+                    <text x="18" y="88" class="flow-node__desc">Sistem hareketi ve nabzı gerçek</text>
+                    <text x="18" y="106" class="flow-node__desc">insan işareti olarak kabul eder.</text>
+                    <line x1="18" y1="122" x2="230" y2="122" class="flow-node__divider"/>
+                    <text x="18" y="139" class="flow-node__foot">Sonuç · Canlılık testi aşılır</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- --------------------------------------------------------------- -->
+          <!-- SEKME PANELİ 04: Davranışsal (Tuş/İmleç)                        -->
+          <!-- --------------------------------------------------------------- -->
+          <article
+            class="modality-panel"
+            role="tabpanel"
+            id="panel-behavioral"
+            aria-labelledby="tab-behavioral"
+            data-panel="behavioral"
+            hidden
+          >
+            <div class="modality-grid">
+              <div class="info-card info-card--defense">
+                <div class="info-card__header">
+                  <span class="pill pill--cyan">a) Nasıl Çalışır?</span>
+                  <span class="mono-label">NORMAL AKIŞ</span>
+                </div>
+                <div class="placeholder-box content-box">
+                  <p>
+                    Bu katman oturum boyunca fark ettirmeden
+                    <button class="term" type="button" data-term="davranissal">tuş ve imleç dinamiğinizi</button>
+                    (basım ritmi, bekleme süresi, fare hızı ve eğriliği) izler. Klasik
+                    botlar hep aynı hızda ve düz çizgilerle hareket ettiği için gerçek
+                    kullanıcıdan ayrılır
+                    <a class="cite" href="#ref-9">[9]</a>
+                    <a class="cite" href="#ref-10">[10]</a>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="info-card info-card--attack">
+                <div class="info-card__header">
+                  <span class="pill pill--coral">b) AI Nasıl Aşar?</span>
+                  <span class="mono-label">SENTETİK BYPASS</span>
+                </div>
+                <div class="placeholder-box content-box">
+                  <p>
+                    Yapay zeka, gerçek kullanıcı kayıtlarından insan gibi duraksamayı ve
+                    kıvrımlı hareket etmeyi öğrenir.
+                    <button class="term" type="button" data-term="cgan">cGAN / LSTM-cGAN</button>
+                    tuş ritimlerini, <em>BeCAPTCHA-Mouse</em> ve
+                    <button class="term" type="button" data-term="dmtg">difüzyon ağı (DMTG)</button>
+                    ise insan benzeri imleç yörüngelerini üreterek bot dedektörlerini
+                    yanıltabilir
+                    <a class="cite" href="#ref-9">[9]</a>
+                    <a class="cite" href="#ref-10">[10]</a>
+                    <a class="cite" href="#ref-11">[11]</a>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="diagram-card">
+              <div class="diagram-card__header">
+                <span class="pill pill--amber">c) Saldırı Akış Şeması</span>
+                <span class="mono-label">DAVRANIŞSAL (TUŞ / İMLEÇ)</span>
+              </div>
+              <div class="diagram-wrap">
+                <svg class="flow-svg" viewBox="0 0 920 220" role="img" aria-label="Davranışsal modalite akış şeması: Sensör Girdisi, AI Sentetik Katmanı, Doğrulama Açığı">
+                  <defs>
+                    <marker id="arrow-cyan-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+                    </marker>
+                    <marker id="arrow-coral-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F43F5E"/>
+                    </marker>
+                  </defs>
+
+                  <text x="299" y="96" text-anchor="middle" class="flow-edge-label flow-edge-label--cyan">etkileşim</text>
+                  <line x1="272" y1="110" x2="326" y2="110" class="flow-line flow-line--cyan" marker-end="url(#arrow-cyan-4)"/>
+                  <text x="619" y="96" text-anchor="middle" class="flow-edge-label flow-edge-label--coral">bot ritmi</text>
+                  <line x1="592" y1="110" x2="646" y2="110" class="flow-line flow-line--coral" marker-end="url(#arrow-coral-4)"/>
+
+                  <g class="flow-node flow-node--cyan" transform="translate(16, 34)">
+                    <rect width="248" height="152" rx="10" class="flow-node__box"/>
+                    <text x="18" y="28" class="flow-node__index">01 // NORMAL GİRDİ</text>
+                    <path d="M208 14 L224 24 L216 26 L213 34 Z" class="flow-node__icon"/>
+                    <text x="18" y="62" class="flow-node__title">Sensör Girdisi</text>
+                    <text x="18" y="88" class="flow-node__desc">Tuş basım ritmi, bekleme süresi</text>
+                    <text x="18" y="106" class="flow-node__desc">ve fare hareketi takip edilir.</text>
+                    <line x1="18" y1="122" x2="230" y2="122" class="flow-node__divider"/>
+                    <text x="18" y="139" class="flow-node__foot">Normal · Sürekli doğrulama [9]</text>
+                  </g>
+
+                  <g class="flow-node flow-node--amber" transform="translate(336, 34)">
+                    <rect width="248" height="152" rx="10" class="flow-node__box"/>
+                    <text x="18" y="28" class="flow-node__index">02 // AI MÜDAHALESİ</text>
+                    <rect x="204" y="14" width="24" height="20" rx="3" class="flow-node__icon"/>
+                    <path d="M210 24 H222 M216 18 V30" class="flow-node__icon"/>
+                    <text x="18" y="62" class="flow-node__title">AI Sentetik Katmanı</text>
+                    <text x="18" y="88" class="flow-node__desc">cGAN ve difüzyon ağı (DMTG) ile</text>
+                    <text x="18" y="106" class="flow-node__desc">insan gibi hareket sentezlenir.</text>
+                    <line x1="18" y1="122" x2="230" y2="122" class="flow-node__divider"/>
+                    <text x="18" y="139" class="flow-node__foot">Risk · Duraksama/eğrilik taklidi</text>
+                  </g>
+
+                  <g class="flow-node flow-node--coral" transform="translate(656, 34)">
+                    <rect width="248" height="152" rx="10" class="flow-node__box"/>
+                    <text x="18" y="28" class="flow-node__index">03 // KIRILMA</text>
+                    <path d="M216 13 L229 35 H203 Z" class="flow-node__icon"/>
+                    <line x1="216" y1="21" x2="216" y2="28" class="flow-node__icon"/>
+                    <text x="18" y="62" class="flow-node__title">Doğrulama Açığı</text>
+                    <text x="18" y="88" class="flow-node__desc">Bot hareketleri doğal sanılır</text>
+                    <text x="18" y="106" class="flow-node__desc">ve kullanıcı oturumu aşılır.</text>
+                    <line x1="18" y1="122" x2="230" y2="122" class="flow-node__divider"/>
+                    <text x="18" y="139" class="flow-node__foot">Sonuç · Bot dedektörü yanılır</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BÖLÜM: Saldırı–Savunma Matrisi (Filtrelenebilir Yapı)               -->
+    <!-- Sunum saldırıları (Presentation) vs Enjeksiyon saldırıları          -->
+    <!-- (Injection) karşılaştırması. Yeni satır eklerken data-category      -->
+    <!-- özniteliğini "saldiri" veya "savunma" olarak ayarlayın.             -->
+    <!-- =================================================================== -->
+    <section class="section section--bordered" id="matris" aria-labelledby="matrix-title">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="section-header__tag">BÖLÜM 02 // TEHDİT &amp; KARŞI ÖNLEM</span>
+            <h2 class="section-header__title" id="matrix-title">Saldırı–Savunma Matrisi</h2>
+            <p class="section-header__desc">
+              Fiziksel (sunum) ve dijital (enjeksiyon) saldırıları, uygulanan savunma
+              yöntemleriyle yan yana karşılaştırın.
+            </p>
+          </div>
+
+          <!-- Filtreleme Kontrol Çubuğu -->
+          <div class="filter-bar" role="group" aria-label="Matris kategori filtresi">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">
+              Tümü <span class="filter-btn__count" data-count="all">6</span>
+            </button>
+            <button class="filter-btn" type="button" data-filter="saldiri" aria-pressed="false">
+              Saldırı <span class="filter-btn__count" data-count="saldiri">3</span>
+            </button>
+            <button class="filter-btn" type="button" data-filter="savunma" aria-pressed="false">
+              Savunma <span class="filter-btn__count" data-count="savunma">3</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Karşılaştırma Tablosu (Eşleşmiş Saldırı–Savunma Grupları) -->
+        <div class="matrix-shell">
+          <div class="matrix-head" aria-hidden="true">
+            <span>Rol</span>
+            <span>Katman</span>
+            <span>Sunum Saldırıları (Presentation)</span>
+            <span>Enjeksiyon Saldırıları (Injection)</span>
+          </div>
+
+          <div class="matrix-list" id="matrix-list">
+            <!-- ÇİFT 01: Görsel (Yüz & İris) -->
+            <div class="matrix-pair">
+              <div class="matrix-pair__header">
+                <span class="matrix-pair__title">
+                  <span class="mono-accent">01</span>
+                  Görsel (Yüz &amp; İris)
+                </span>
+                <span class="matrix-pair__badge">Saldırı ↔ Karşı Önlem</span>
+              </div>
+
+              <div class="matrix-row matrix-row--attack" data-category="saldiri">
+                <div class="matrix-cell" data-label="Rol">
+                  <span class="pill pill--coral">Saldırı</span>
+                </div>
+                <div class="matrix-cell" data-label="Katman">
+                  <strong class="matrix-row__title">Kamera &amp; Akış</strong>
+                  <span class="mono-label">TEHDİT VEKTÖRÜ</span>
+                </div>
+                <div class="matrix-cell" data-label="Sunum Saldırıları (Presentation)">
+                  Basılı fotoğraf, ekran üzerinden video tekrarı veya 3B silikon maske ile
+                  fiziksel kamerayı yanıltma <a class="cite" href="#ref-1">[1]</a>
+                  <a class="cite" href="#ref-2">[2]</a>.
+                </div>
+                <div class="matrix-cell" data-label="Enjeksiyon Saldırıları (Injection)">
+                  Sanal kamera, emülatör veya kancalama araçlarıyla kamerayı atlayıp
+                  <em>deepfake</em> akışını doğrudan yazılıma verme
+                  <a class="cite" href="#ref-3">[3]</a>
+                  <a class="cite" href="#ref-5">[5]</a>.
+                </div>
+              </div>
+
+              <div class="matrix-row matrix-row--defense" data-category="savunma">
+                <div class="matrix-cell" data-label="Rol">
+                  <span class="pill pill--cyan">Savunma</span>
+                </div>
+                <div class="matrix-cell" data-label="Katman">
+                  <strong class="matrix-row__title">Sensör &amp; Uygulama</strong>
+                  <span class="mono-label">KARŞI ÖNLEM</span>
+                </div>
+                <div class="matrix-cell" data-label="Sunum Saldırıları (Presentation)">
+                  Çoklu algoritma füzyonu, doku/ışık yansıması analizi ve 3B derinlik veya
+                  kızılötesi (IR) sensör kontrolü
+                  <a class="cite" href="#ref-1">[1]</a>
+                  <a class="cite" href="#ref-2">[2]</a>.
+                </div>
+                <div class="matrix-cell" data-label="Enjeksiyon Saldırıları (Injection)">
+                  Donanım destekli
+                  <button class="term" type="button" data-term="attestation">cihaz doğrulama</button>,
+                  <button class="term" type="button" data-term="rasp">RASP</button>
+                  ile kanca tespiti, kare zamanlama kontrolü ve şifreli akış
+                  <a class="cite" href="#ref-5">[5]</a>.
+                </div>
+              </div>
+            </div>
+
+            <!-- ÇİFT 02: İşitsel (Ses Hattı) -->
+            <div class="matrix-pair">
+              <div class="matrix-pair__header">
+                <span class="matrix-pair__title">
+                  <span class="mono-accent">02</span>
+                  İşitsel (Ses Hattı)
+                </span>
+                <span class="matrix-pair__badge">Saldırı ↔ Karşı Önlem</span>
+              </div>
+
+              <div class="matrix-row matrix-row--attack" data-category="saldiri">
+                <div class="matrix-cell" data-label="Rol">
+                  <span class="pill pill--coral">Saldırı</span>
+                </div>
+                <div class="matrix-cell" data-label="Katman">
+                  <strong class="matrix-row__title">Mikrofon &amp; VoIP</strong>
+                  <span class="mono-label">TEHDİT VEKTÖRÜ</span>
+                </div>
+                <div class="matrix-cell" data-label="Sunum Saldırıları (Presentation)">
+                  Klonlanmış veya önceden kaydedilmiş sesin hoparlörden mikrofona tekrar
+                  çalınması (<em>replay</em>)
+                  <a class="cite" href="#ref-6">[6]</a>
+                  <a class="cite" href="#ref-7">[7]</a>.
+                </div>
+                <div class="matrix-cell" data-label="Enjeksiyon Saldırıları (Injection)">
+                  TTS/VC ile üretilen sahte sesin sanal mikrofon veya VoIP hattından
+                  doğrudan doğrulama kanalına gönderilmesi
+                  <a class="cite" href="#ref-5">[5]</a>
+                  <a class="cite" href="#ref-6">[6]</a>.
+                </div>
+              </div>
+
+              <div class="matrix-row matrix-row--defense" data-category="savunma">
+                <div class="matrix-cell" data-label="Rol">
+                  <span class="pill pill--cyan">Savunma</span>
+                </div>
+                <div class="matrix-cell" data-label="Katman">
+                  <strong class="matrix-row__title">Ses Analizi &amp; Doğrulama</strong>
+                  <span class="mono-label">KARŞI ÖNLEM</span>
+                </div>
+                <div class="matrix-cell" data-label="Sunum Saldırıları (Presentation)">
+                  Oda akustiği ve hoparlör bozulma izlerini yakalayan CM sınıflandırıcıları
+                  ve bütünleşik SASV modelleri
+                  <a class="cite" href="#ref-6">[6]</a>
+                  <a class="cite" href="#ref-7">[7]</a>.
+                </div>
+                <div class="matrix-cell" data-label="Enjeksiyon Saldırıları (Injection)">
+                  Rastgele cümle okutma (meydan okuma-yanıt), paket bütünlük kontrolü ve
+                  kritik işlemlerde ek doğrulama adımı
+                  <a class="cite" href="#ref-4">[4]</a>
+                  <a class="cite" href="#ref-5">[5]</a>.
+                </div>
+              </div>
+            </div>
+
+            <!-- ÇİFT 03: Kinematik & Davranışsal -->
+            <div class="matrix-pair">
+              <div class="matrix-pair__header">
+                <span class="matrix-pair__title">
+                  <span class="mono-accent">03</span>
+                  Kinematik &amp; Davranışsal
+                </span>
+                <span class="matrix-pair__badge">Saldırı ↔ Karşı Önlem</span>
+              </div>
+
+              <div class="matrix-row matrix-row--attack" data-category="saldiri">
+                <div class="matrix-cell" data-label="Rol">
+                  <span class="pill pill--coral">Saldırı</span>
+                </div>
+                <div class="matrix-cell" data-label="Katman">
+                  <strong class="matrix-row__title">Canlılık &amp; Etkileşim</strong>
+                  <span class="mono-label">TEHDİT VEKTÖRÜ</span>
+                </div>
+                <div class="matrix-cell" data-label="Sunum Saldırıları (Presentation)">
+                  Kayıtlı video veya yüz animasyonu (<em>reenactment</em>) ile baş çevirme
+                  ve göz kırpma görevlerini taklit etme
+                  <a class="cite" href="#ref-3">[3]</a>
+                  <a class="cite" href="#ref-8">[8]</a>.
+                </div>
+                <div class="matrix-cell" data-label="Enjeksiyon Saldırıları (Injection)">
+                  Videoya yapay nabız (<em>rePPG</em>) ekleme; cGAN veya difüzyon ağı
+                  (DMTG) ile üretilen tuş/imleç verilerini oturuma verme
+                  <a class="cite" href="#ref-8">[8]</a>
+                  <a class="cite" href="#ref-9">[9]</a>
+                  <a class="cite" href="#ref-11">[11]</a>.
+                </div>
+              </div>
+
+              <div class="matrix-row matrix-row--defense" data-category="savunma">
+                <div class="matrix-cell" data-label="Rol">
+                  <span class="pill pill--cyan">Savunma</span>
+                </div>
+                <div class="matrix-cell" data-label="Katman">
+                  <strong class="matrix-row__title">Mimari &amp; Kimlik Katmanı</strong>
+                  <span class="mono-label">KARŞI ÖNLEM</span>
+                </div>
+                <div class="matrix-cell" data-label="Sunum Saldırıları (Presentation)">
+                  Aktif görevleri pasif doku/derinlik ve çoklu modalite (yüz, ses, hareket)
+                  füzyonuyla birleştirme
+                  <a class="cite" href="#ref-2">[2]</a>
+                  <a class="cite" href="#ref-8">[8]</a>.
+                </div>
+                <div class="matrix-cell" data-label="Enjeksiyon Saldırıları (Injection)">
+                  Güvenli donanıma dayalı
+                  <button class="term" type="button" data-term="fido2">FIDO2 / passkey</button>
+                  geçişi, tek kullanımlık kriptografik görevler ve risk tabanlı kontrol
+                  <a class="cite" href="#ref-4">[4]</a>
+                  <a class="cite" href="#ref-12">[12]</a>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- JS Filtre Sonucu Boş Kalırsa Gösterilecek Alan -->
+          <div class="matrix-empty" id="matrix-empty" hidden>
+            Seçili filtreye uygun kayıt bulunamadı.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BÖLÜM: Karşı Karşıya Olduğumuz Tehlikeler (3'lü Uyarı Kartları)     -->
+    <!-- =================================================================== -->
+    <section class="section" id="tehlikeler" aria-labelledby="dangers-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-header__tag">BÖLÜM 03 // RİSK ANALİZİ</span>
+          <h2 class="section-header__title" id="dangers-title">Karşı Karşıya Olduğumuz Tehlikeler</h2>
+          <p class="section-header__desc">
+            Biyometrik sistemlere yönelik saldırıların yol açtığı temel riskler ve sonuçlarını inceleyin.
+          </p>
+        </div>
+
+        <div class="danger-accordion">
+          <!-- Risk 01: Finansal KYC Riskleri -->
+          <details class="danger-item danger-item--coral" open>
+            <summary class="danger-item__summary">
+              <span class="danger-item__index">01</span>
+              <span class="danger-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+                  <path d="M12 8v4"/>
+                  <circle cx="12" cy="16" r="0.5" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="danger-item__heading">
+                <span class="danger-item__title">Finansal KYC Riskleri</span>
+                <span class="pill pill--coral">KRİTİK</span>
+              </span>
+              <svg class="danger-item__chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </summary>
+            <div class="danger-item__content">
+              <p class="danger-item__lead">
+                Banka ve fintechlerin uzaktan müşteri edinimi (e-KYC) süreçleri, kimlik doğrulaması
+                tek güvenlik katmanı olduğunda doğrudan hedef haline geliyor.
+              </p>
+              <div class="danger-points">
+                <div class="danger-point">
+                  <span class="danger-point__label">Etkisi ne?</span>
+                  <p class="danger-point__text">
+                    Saldırganlar gerçek bir kişiye ait olmayan hesapları açıp kredi ve ödeme
+                    limitlerini kullanabiliyor; bu hesaplar dolandırıcılık gelirlerinin aklanmasında
+                    ve yasa dışı para transferinde aracı olarak kullanılıyor. Kurumlar için sonuç;
+                    doğrudan finansal zarar, düzenleyici yaptırımlar ve KYC kontrollerine duyulan
+                    güvenin sarsılması.
+                  </p>
+                </div>
+                <div class="danger-point">
+                  <span class="danger-point__label">Örnek / veri</span>
+                  <p class="danger-point__text">
+                    Sumsub'un Q1 2025 verilerine göre Kuzey Amerika'da deepfake dolandırıcılığı
+                    %1100, sentetik kimlik belgesi sahteciliği %311 arttı
+                    <a class="cite" href="#ref-14">[14]</a>. FinCEN, yapay zekâ ile oluşturulan
+                    kimliklerle açılan hesapların dolandırıcılık gelirlerini aklamak için
+                    kullanıldığı uyarısında bulundu <a class="cite" href="#ref-13">[13]</a>; WEF ve
+                    Singapur Para Otoritesi de benzer riskleri raporladı
+                    <a class="cite" href="#ref-15">[15]</a> <a class="cite" href="#ref-19">[19]</a>.
+                  </p>
+                </div>
+              </div>
+              <div class="danger-item__footer">
+                <span>ETKİ ALANI</span>
+                <strong>BANKACILIK / FINTECH</strong>
+              </div>
+            </div>
+          </details>
+
+          <!-- Risk 02: Sosyal Mühendislik -->
+          <details class="danger-item danger-item--amber">
+            <summary class="danger-item__summary">
+              <span class="danger-item__index">02</span>
+              <span class="danger-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M5 20c0-3.87 3.13-7 7-7 1.32 0 2.55.36 3.6 1"/>
+                  <path d="M16 17l2 2 4-4"/>
+                </svg>
+              </span>
+              <span class="danger-item__heading">
+                <span class="danger-item__title">Sosyal Mühendislik</span>
+                <span class="pill pill--amber">YÜKSEK</span>
+              </span>
+              <svg class="danger-item__chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </summary>
+            <div class="danger-item__content">
+              <p class="danger-item__lead">
+                Deepfake ve ses klonlama, saldırganların kurum içindeki güvenilir kişiler gibi
+                davranmasını mümkün kılarak insan odaklı dolandırıcılığı ölçeklenebilir hale getiriyor.
+              </p>
+              <div class="danger-points">
+                <div class="danger-point">
+                  <span class="danger-point__label">Etkisi ne?</span>
+                  <p class="danger-point__text">
+                    Çalışanlar, gördükleri ve duydukları kişinin gerçek olduğuna güvenerek yüksek
+                    tutarlı transferleri onaylayabiliyor ya da hassas bilgileri paylaşabiliyor.
+                    Sonuç, telafisi güç finansal kayıplar, kurumsal itibar zedelenmesi ve çalışanlar
+                    arasında güven kaybı.
+                  </p>
+                </div>
+                <div class="danger-point">
+                  <span class="danger-point__label">Örnek / veri</span>
+                  <p class="danger-point__text">
+                    2024'te Arup'un Hong Kong ofisinde sahte CFO ve meslektaşların katıldığı
+                    deepfake video konferansı sonrası 15 transferde yaklaşık 25 milyon dolar
+                    kaybedildi <a class="cite" href="#ref-16">[16]</a>. 2025'te Singapur'da bir
+                    finans direktörü sahte CEO deepfake'iyle 499 bin dolar transfer etmeye ikna
+                    edildi; para polis müdahalesiyle kurtarıldı
+                    <a class="cite" href="#ref-17">[17]</a>.
+                  </p>
+                </div>
+              </div>
+              <div class="danger-item__footer">
+                <span>ETKİ ALANI</span>
+                <strong>KURUMSAL / BİREYSEL</strong>
+              </div>
+            </div>
+          </details>
+
+          <!-- Risk 03: Biyometrik Verinin Kalıcılığı -->
+          <details class="danger-item danger-item--coral">
+            <summary class="danger-item__summary">
+              <span class="danger-item__index">03</span>
+              <span class="danger-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="10" width="16" height="10" rx="2"/>
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                  <path d="M12 14v2"/>
+                </svg>
+              </span>
+              <span class="danger-item__heading">
+                <span class="danger-item__title">Biyometrik Verinin Kalıcılığı</span>
+                <span class="pill pill--coral">KALICI</span>
+              </span>
+              <svg class="danger-item__chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </summary>
+            <div class="danger-item__content">
+              <p class="danger-item__lead">
+                Parola veya kart gibi yenilenebilir kimlik bilgilerinin aksine biyometrik veriler
+                kişiye bağlıdır ve bir kez sızdığında geri alınamaz.
+              </p>
+              <div class="danger-points">
+                <div class="danger-point">
+                  <span class="danger-point__label">Etkisi ne?</span>
+                  <p class="danger-point__text">
+                    Yüz, iris, parmak izi veya ses verisi ele geçirildiğinde kullanıcı bu bilgiyi
+                    değiştiremediği için ihlal kalıcı bir kimlik gaspı riskine dönüşür. Saldırganlar
+                    bu verileri yıllar sonra dahi kimlik doğrulama sistemlerini yanıltmak veya
+                    kişiyi takip etmek için kullanabilir <a class="cite" href="#ref-18">[18]</a>.
+                  </p>
+                </div>
+                <div class="danger-point">
+                  <span class="danger-point__label">Örnek / veri</span>
+                  <p class="danger-point__text">
+                    İngiltere Bilgi Komiserliği Ofisi (ICO), biyometrik veri ihlallerinin geri
+                    mühendislik ve veri bağlantılandırma yoluyla kalıcı mahremiyet kaybına yol
+                    açabileceğini vurguluyor <a class="cite" href="#ref-18">[18]</a>.
+                    ISO/IEC 24745:2022 de biyometrik referansların değiştirilemezliğini ve güçlü
+                    koruma gereksinimlerini tanımlıyor <a class="cite" href="#ref-20">[20]</a>.
+                  </p>
+                </div>
+              </div>
+              <div class="danger-item__footer">
+                <span>ETKİ ALANI</span>
+                <strong>GERİ DÖNDÜRÜLEMEZ KİMLİK</strong>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BÖLÜM: Metodoloji, Videolar ve Kaynakça                             -->
+    <!-- =================================================================== -->
+    <section class="section section--bordered" id="kaynakca" aria-labelledby="references-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-header__tag">BÖLÜM 04 // REFERANS &amp; DOĞRULAMA</span>
+          <h2 class="section-header__title" id="references-title">Metodoloji ve Kaynakça</h2>
+          <p class="section-header__desc">
+            Modalite, matris ve risk bölümlerinde kullanılan temel standartlar, raporlar ve makaleler (<code>[1]–[20]</code>).
+          </p>
+        </div>
+
+        <div class="refs-grid">
+          <!-- Grup 1: Standartlar -->
+          <div class="ref-group">
+            <h3 class="ref-group__title">
+              <span class="mono-accent">01</span>
+              Standartlar
+            </h3>
+            <ul class="ref-list">
+              <li class="ref-item" id="ref-1">
+                <span class="ref-item__code">[1] ISO/IEC 30107-3:2023</span>
+                <span class="ref-item__text">Biyometrik PAD test ve raporlama standardı.</span>
+                <a class="ref-item__link" href="https://www.iso.org/standard/79520.html" target="_blank" rel="noopener noreferrer">iso.org ↗</a>
+              </li>
+              <li class="ref-item" id="ref-4">
+                <span class="ref-item__code">[4] NIST SP 800-63-4 (2025)</span>
+                <span class="ref-item__text">Dijital kimlik, PAD ve IAD rehberi.</span>
+                <a class="ref-item__link" href="https://pages.nist.gov/800-63-4/" target="_blank" rel="noopener noreferrer">pages.nist.gov ↗</a>
+              </li>
+              <li class="ref-item" id="ref-5">
+                <span class="ref-item__code">[5] CEN/TS 18099:2024</span>
+                <span class="ref-item__text">Biyometrik veri enjeksiyon saldırısı tespiti (IAD).</span>
+                <a class="ref-item__link" href="https://standards.iteh.ai/" target="_blank" rel="noopener noreferrer">standards.iteh.ai ↗</a>
+              </li>
+              <li class="ref-item" id="ref-12">
+                <span class="ref-item__code">[12] FIDO Biometric Req.</span>
+                <span class="ref-item__text">FIDO2 / passkey donanım güveni, PAD ve IAD gereksinimleri.</span>
+                <a class="ref-item__link" href="https://fidoalliance.org/specs/biometric/requirements/" target="_blank" rel="noopener noreferrer">fidoalliance.org ↗</a>
+              </li>
+              <li class="ref-item" id="ref-20">
+                <span class="ref-item__code">[20] ISO/IEC 24745:2022</span>
+                <span class="ref-item__text">Biyometrik bilgi koruması ve gizlilik gereksinimleri.</span>
+                <a class="ref-item__link" href="https://www.iso.org/standard/75302.html" target="_blank" rel="noopener noreferrer">iso.org ↗</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Grup 2: Raporlar & Kıyaslamalar -->
+          <div class="ref-group">
+            <h3 class="ref-group__title">
+              <span class="mono-accent">02</span>
+              Raporlar &amp; Kıyaslamalar
+            </h3>
+            <ul class="ref-list">
+              <li class="ref-item" id="ref-2">
+                <span class="ref-item__code">[2] NISTIR 8491 (2023)</span>
+                <span class="ref-item__text">FATE Part 10: Pasif yüz PAD değerlendirmesi.</span>
+                <a class="ref-item__link" href="https://doi.org/10.6028/NIST.IR.8491" target="_blank" rel="noopener noreferrer">doi.org/10.6028/NIST.IR.8491 ↗</a>
+              </li>
+              <li class="ref-item" id="ref-3">
+                <span class="ref-item__code">[3] iProov Report (2026)</span>
+                <span class="ref-item__text">Threat Intelligence Report — enjeksiyon artışı.</span>
+                <a class="ref-item__link" href="https://www.iproov.com/resources/2026-threat-intelligence-report" target="_blank" rel="noopener noreferrer">iproov.com ↗</a>
+              </li>
+              <li class="ref-item" id="ref-6">
+                <span class="ref-item__code">[6] ASVspoof 5 (2024)</span>
+                <span class="ref-item__text">X. Wang vd. — ses deepfake veri seti (32 TTS/VC).</span>
+                <a class="ref-item__link" href="https://arxiv.org/abs/2408.08739" target="_blank" rel="noopener noreferrer">arXiv:2408.08739 ↗</a>
+              </li>
+              <li class="ref-item" id="ref-7">
+                <span class="ref-item__code">[7] ASVspoof 5 Eval (2026)</span>
+                <span class="ref-item__text">CM ve SASV değerlendirme sonuçları.</span>
+                <a class="ref-item__link" href="https://arxiv.org/abs/2601.03944" target="_blank" rel="noopener noreferrer">arXiv:2601.03944 ↗</a>
+              </li>
+              <li class="ref-item" id="ref-13">
+                <span class="ref-item__code">[13] FinCEN Alert (2024)</span>
+                <span class="ref-item__text">Deepfake media targeting financial institutions.</span>
+                <a class="ref-item__link" href="https://www.fincen.gov/system/files/shared/FinCEN-Alert-DeepFakes-Alert508FINAL.pdf" target="_blank" rel="noopener noreferrer">fincen.gov ↗</a>
+              </li>
+              <li class="ref-item" id="ref-14">
+                <span class="ref-item__code">[14] Sumsub (Q1 2025)</span>
+                <span class="ref-item__text">Identity fraud trends — deepfake +%1100, sentetik belge +%311.</span>
+                <a class="ref-item__link" href="https://sumsub.com/newsroom/synthetic-identity-document-fraud-surges-300-in-the-u-s-sumsub-warns-e-commerce-healthtech-and-fintech-at-risk" target="_blank" rel="noopener noreferrer">sumsub.com ↗</a>
+              </li>
+              <li class="ref-item" id="ref-15">
+                <span class="ref-item__code">[15] WEF (2026)</span>
+                <span class="ref-item__text"><em>Unmasking Cybercrime: Deepfakes and Digital Identity Verification.</em></span>
+                <a class="ref-item__link" href="https://reports.weforum.org/docs/WEF_Unmasking_Cybercrime_Strengthening_Digital_Identity_Verification_against_Deepfakes_2026.pdf" target="_blank" rel="noopener noreferrer">weforum.org ↗</a>
+              </li>
+              <li class="ref-item" id="ref-16">
+                <span class="ref-item__code">[16] Fortune (2024)</span>
+                <span class="ref-item__text">Arup — deepfake CFO görüşmesiyle 25 milyon dolarlık dolandırıcılık.</span>
+                <a class="ref-item__link" href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/" target="_blank" rel="noopener noreferrer">fortune.com ↗</a>
+              </li>
+              <li class="ref-item" id="ref-17">
+                <span class="ref-item__code">[17] Straits Times (2025)</span>
+                <span class="ref-item__text">Singapur'da deepfake CEO dolandırıcılığı — 499 bin dolar.</span>
+                <a class="ref-item__link" href="https://www.straitstimes.com/singapore/finance-director-nearly-loses-670k-to-scammers-using-deepfakes-to-pose-as-company-senior-execs" target="_blank" rel="noopener noreferrer">straitstimes.com ↗</a>
+              </li>
+              <li class="ref-item" id="ref-18">
+                <span class="ref-item__code">[18] ICO (2024)</span>
+                <span class="ref-item__text">Biometric data guidance — riskler ve güvenlik önlemleri.</span>
+                <a class="ref-item__link" href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/biometric-data-guidance-biometric-recognition/" target="_blank" rel="noopener noreferrer">ico.org.uk ↗</a>
+              </li>
+              <li class="ref-item" id="ref-19">
+                <span class="ref-item__code">[19] MAS (2025)</span>
+                <span class="ref-item__text"><em>Cyber Risks Associated with Deepfakes.</em></span>
+                <a class="ref-item__link" href="https://www.mas.gov.sg/-/media/mas-media-library/regulation/circulars/trpd/cyber-risks-associated-with-deepfakes.pdf" target="_blank" rel="noopener noreferrer">mas.gov.sg ↗</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Grup 3: Akademik Makaleler -->
+          <div class="ref-group">
+            <h3 class="ref-group__title">
+              <span class="mono-accent">03</span>
+              Akademik Makaleler
+            </h3>
+            <ul class="ref-list">
+              <li class="ref-item" id="ref-8">
+                <span class="ref-item__code">[8] Kim vd. (2026)</span>
+                <span class="ref-item__text"><em>rePPG: Relighting Photoplethysmography Signal to Video.</em></span>
+                <a class="ref-item__link" href="https://doi.org/10.3390/biomimetics11040230" target="_blank" rel="noopener noreferrer">doi.org/10.3390/biomimetics11040230 ↗</a>
+              </li>
+              <li class="ref-item" id="ref-9">
+                <span class="ref-item__code">[9] Eizaguirre-Peral vd.</span>
+                <span class="ref-item__text"><em>cGAN for Keystroke Presentation Attack.</em></span>
+                <a class="ref-item__link" href="https://arxiv.org/abs/2212.08445" target="_blank" rel="noopener noreferrer">arXiv:2212.08445 ↗</a>
+              </li>
+              <li class="ref-item" id="ref-10">
+                <span class="ref-item__code">[10] Acien vd.</span>
+                <span class="ref-item__text"><em>BeCAPTCHA-Mouse: Synthetic Mouse Trajectories.</em></span>
+                <a class="ref-item__link" href="https://arxiv.org/abs/2005.00890" target="_blank" rel="noopener noreferrer">arXiv:2005.00890 ↗</a>
+              </li>
+              <li class="ref-item" id="ref-11">
+                <span class="ref-item__code">[11] Liu vd. (2024)</span>
+                <span class="ref-item__text"><em>DMTG: Entropy-Controlled Diffusion Mouse Bot.</em></span>
+                <a class="ref-item__link" href="https://arxiv.org/abs/2410.18233" target="_blank" rel="noopener noreferrer">arXiv:2410.18233 ↗</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- BÖLÜM: Alt Bilgi (Footer)                                             -->
+  <!-- ===================================================================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong class="footer__title">Biyometrik Doğrulama Sistemlerinin Yapay Zeka ile Sentetik Olarak Aşılması</strong>
+      </div>
+      <a href="#top" class="footer__top-link">Yukarı Dön ↑</a>
+    </div>
+  </footer>
+
+  <!-- BÖLÜM: Tıklanabilir Kavram Bilgi Kutucuğu (Popover) -->
+  <div class="term-popover" id="term-popover" role="dialog" aria-modal="false" aria-labelledby="term-popover-title" hidden>
+    <div class="term-popover__header">
+      <strong class="term-popover__title" id="term-popover-title"></strong>
+      <button class="term-popover__close" type="button" aria-label="Bilgi kutusunu kapat">×</button>
+    </div>
+    <p class="term-popover__body" id="term-popover-body"></p>
+  </div>
+
+  <!-- BÖLÜM: Ana JavaScript Dosyası -->
+  <script src="js/main.js"></script>
+</body>
+</html>
