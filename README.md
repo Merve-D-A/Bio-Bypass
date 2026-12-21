@@ -139,8 +139,6 @@ Otomatik test bulunmamaktadır. Yayın öncesi manuel kontrol önerilir:
   bağlıdır.
 - Google Fonts bağlantısı çevrimdışı ortamlarda yüklenmez; bu durumda sistem fontları
   kullanılır.
-- `index.html` içindeki `<meta name="description">` alanı henüz doldurulmamıştır
-  (`[BURAYA SİTE META AÇIKLAMASI GELECEK]`).
 - Otomatik test kapsamı yoktur.
 
 ## Ekip ve İş Bölümü
